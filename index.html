@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a1040">
+<meta name="application-name" content="Cosmic Citadel">
+<meta name="apple-mobile-web-app-title" content="Cosmic Citadel">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./favicon.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<title>Cosmic Citadel</title>
+<link rel="preload" href="./logo-carregar.webp" as="image" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700;800&family=Alegreya+Sans:wght@400;700;800&family=Alegreya+SC:wght@700;800&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="./assets/index-DGpwsHC7.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-V43YI1wF.css">
+</head>
+<body>
+<!-- tela de carregamento: aparece antes de tudo e some quando o jogo está pronto -->
+<div id="carregando" role="status" aria-label="Carregando Cosmic Citadel">
+  <div class="cg-palco"><img class="cg-logo" src="./logo-carregar.webp" alt="Cosmic Citadel" width="640" height="324" decoding="sync">
+    <div class="cg-barra"><i id="cg-prog"></i></div><span class="cg-txt" id="cg-txt">CARREGANDO…</span></div>
+</div>
+<script>
+/* mesmo critério de src/data/idioma.ts: escolha salva, ?lang=, ou idioma do navegador */
+(function () {
+  var TXT = { pt: ['pt-BR', 'CARREGANDO…', 'Carregando'], en: ['en-US', 'LOADING…', 'Loading'], es: ['es-ES', 'CARGANDO…', 'Cargando'], fr: ['fr-FR', 'CHARGEMENT…', 'Chargement de'],
+    de: ['de-DE', 'WIRD GELADEN…', 'Lade'], it: ['it-IT', 'CARICAMENTO…', 'Caricamento di'], ru: ['ru-RU', 'ЗАГРУЗКА…', 'Загрузка'], tr: ['tr-TR', 'YÜKLENİYOR…', 'Yükleniyor:'] };
+  var l = null;
+  try { l = localStorage.getItem('arena-dos-pactos:idioma'); } catch (e) { /* sem armazenamento */ }
+  if (!TXT[l]) { var q = /[?&]lang=([a-z]{2})\b/.exec(location.search); l = q && TXT[q[1]] ? q[1] : null; }
+  if (!TXT[l]) { var ls = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    l = 'en'; for (var i = 0; i < ls.length; i++) { var k = (ls[i] || '').toLowerCase().slice(0, 2); if (TXT[k]) { l = k; break; } } }
+  var t = TXT[l];
+  document.documentElement.lang = t[0]; document.getElementById('cg-txt').textContent = t[1]; document.getElementById('carregando').setAttribute('aria-label', t[2] + ' Cosmic Citadel');
+})();
+</script>
+<style>#carregando{z-index:9999;background:radial-gradient(115% 80% at 50% 45%,#3a1f7a 0%,#24135a 35%,#120a33 70%,#070418 100%);transition:opacity .45s;position:fixed;inset:0;overflow:hidden}#carregando.sai{opacity:0;pointer-events:none}#carregando .cg-palco{position:absolute;inset:0;container-type:size}#carregando .cg-logo{filter:drop-shadow(0 0 2.5cqh #7a4cff55);width:min(55cqw,122cqh);height:auto;position:absolute;top:45%;left:50%;translate:-50% -50%}#carregando .cg-barra{background:#140a3a;border-radius:999px;width:min(34cqw,76cqh);height:max(8px,1.8cqh);position:absolute;top:calc(45% + min(55cqw,122cqh)/3.95257 + 6cqh);left:50%;overflow:hidden;translate:-50%;box-shadow:0 0 0 1px #c9a24a88,inset 0 0 12px #000a}#carregando .cg-barra i{background:linear-gradient(#9fe8ff,#2f8cff 50%,#1a4fd0);border-radius:999px;width:5%;height:100%;transition:width .3s;display:block;box-shadow:0 0 10px #58b4ff,inset 0 1px #fff8}#carregando .cg-txt{white-space:nowrap;letter-spacing:.08em;color:#f2d79c;text-shadow:0 0 .4em #000,0 0 .15em #c98a2b;font:700 max(12px,3.2cqh)/1 Alegreya SC,Georgia,serif;position:absolute;top:calc(45% + min(55cqw,122cqh)/3.95257 + 9.2cqh + max(8px,1.8cqh));left:50%;translate:-50%}#abertura{z-index:10000;opacity:0;pointer-events:none;background:#000;transition:opacity .5s;position:fixed;inset:0}#abertura.tocando{opacity:1;pointer-events:auto}#abertura:not(.tocando) button{visibility:hidden}#abertura.tocando.sai{opacity:0;pointer-events:none}#abertura video{object-fit:cover;width:100%;height:100%;display:block}#abertura video::-webkit-media-controls{-webkit-appearance:none;display:none!important}#abertura video::-webkit-media-controls-start-playback-button{-webkit-appearance:none;display:none!important}#abertura video::-webkit-media-controls-overlay-play-button{-webkit-appearance:none;display:none!important}#abertura button{color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);background:#0008;border:1px solid #fff5;border-radius:999px;padding:.6em 1.1em;font:800 clamp(13px,2.4vmin,18px)/1 Alegreya Sans,sans-serif;position:absolute;bottom:4%}#abertura .ab-pular{right:3%}@media (orientation:portrait){#abertura,#carregando{transform-origin:0 0;width:100vh;height:100vw;inset:0 auto auto 0;transform:rotate(90deg)translateY(-100%)}}</style>
+<div id="app"></div>
+</body>
+</html>
