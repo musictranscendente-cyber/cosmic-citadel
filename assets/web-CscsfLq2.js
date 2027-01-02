@@ -1,0 +1,1 @@
+import{n as e}from"./index-Crm7dHRS.js";var t=class extends e{async getReferrer(){throw this.unavailable(`Install referrer is only available on native iOS and Android.`)}async GetReferrer(){return this.getReferrer()}async getPluginVersion(){return{version:`web`}}};export{t as InstallReferrerWeb};
